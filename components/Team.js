@@ -14,6 +14,11 @@
  * line, echoing the same device used for section labels elsewhere on the
  * page. It's a literal team of nodes, which is the point.
  *
+ * Tapping a member now opens their portfolio link (new tab). Fill in the
+ * `portfolio` field for each person below. If someone doesn't have one yet,
+ * leave it as null and their node renders as plain text (not clickable)
+ * instead of linking nowhere.
+ *
  * REPLACE the placeholder data in `team` below with real names, roles,
  * specialties and photo URLs before shipping. Photos are optional — leave
  * `photo: null` and the initials avatar (gradient ring + monogram) is used
@@ -26,36 +31,42 @@ const team = [
     role: "Full-Stack Developer",
     specialty: "Frontend / Backend",
     photo: "/mehrab-hossain.jpg",
+    portfolio: "https://devmehrab.com/",
   },
   {
     name: "Sourav Ahmed",
     role: "AI/AUTOMATION",
     specialty: "NODE.JS/DJANGO/GENERATIVE AI",
     photo: "/s.png.png",
+    portfolio: "https://portfolio-psi-dun-18.vercel.app/",
   },
   {
     name: "Fahim Bin Zaman",
-    role: "Mernstack Developer",
+    role: "Full-stack Developer",
     specialty: "APIs / Data/frontend/backend",
     photo: "fahim.jpg",
+    portfolio: "https://fahim-s-portfolio-inky.vercel.app/",
   },
   {
     name: "Fuad Jaman",
     role: "Content Lead/SEO OPTIMIZER",
     specialty: "Management/SEO",
     photo: "fuad.png",
+    portfolio: "https://example.com/fuad",
   },
   {
     name: "Mohammad Taiyab Rahman",
     role: "Penetration Tester/content and CRM",
     specialty: "Management/Testing",
     photo: "taiyab.jpeg",
+    portfolio: "https://example.com/taiyab",
   },
   {
-    name: " marketing team lead ",
-    role: "--------",
-    specialty: "UX / Delivery",
-    photo: null,
+    name: " Shah Riyad ",
+    role: "Marketing Lead",
+    specialty: "Market Analysis and lead special",
+    photo:  "riyad.jpg",
+    portfolio: null,
   },
 ];
 
@@ -69,7 +80,7 @@ function initials(name) {
 }
 
 function MemberNode({ member }) {
-  return (
+  const content = (
     <div className="group relative flex flex-col items-center text-center">
       {/* the node */}
       <div className="relative mb-5 h-24 w-24">
@@ -92,7 +103,7 @@ function MemberNode({ member }) {
         <span className="absolute left-1/2 top-[-22px] hidden h-[22px] w-px -translate-x-1/2 bg-line md:block" />
       </div>
 
-      <h3 className="font-display text-base font-medium text-ink">
+      <h3 className="font-display text-base font-medium text-ink transition-colors group-hover:text-brand-blue">
         {member.name}
       </h3>
       <p className="mt-1 text-sm text-slate">{member.role}</p>
@@ -100,6 +111,21 @@ function MemberNode({ member }) {
         {member.specialty}
       </span>
     </div>
+  );
+
+  if (!member.portfolio) {
+    return content;
+  }
+
+  return (
+    <a
+      href={member.portfolio}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="cursor-pointer"
+    >
+      {content}
+    </a>
   );
 }
 
