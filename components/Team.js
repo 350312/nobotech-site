@@ -52,7 +52,7 @@ const team = [
     role: "Content Lead/SEO OPTIMIZER",
     specialty: "Management/SEO",
     photo: "fuad.png",
-    portfolio: "https://example.com/fuad",
+    portfolio: "https://fuad-portfolio-fj260817.web.app/#contact",
   },
   {
     name: "Mohammad Taiyab Rahman",
