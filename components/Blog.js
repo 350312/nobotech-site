@@ -11,8 +11,8 @@ const projects = [
     tag: "Web App",
     title: "Client Dashboard",
     excerpt: "A real-time operations dashboard built for a logistics client to track shipments end to end.",
-    href: "https://joynalacademy.com/",
-    image: "firstwork.png",
+    href: "https://bupfst.online/",
+    image: "bup.png",
   },
   {
     tag: "AI",
