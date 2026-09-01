@@ -25,7 +25,7 @@ const projects = [
     tag: "E-commerce",
     title: "Storefront Rebuild",
     excerpt: "A full storefront migration to a headless stack, with checkout conversion up 18%.",
-    href: "https;",
+    href: "http://atenier.com/",
     image: "third.png",
   },
 ];
